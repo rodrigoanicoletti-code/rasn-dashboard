@@ -57,7 +57,7 @@ async function decifra(blob,senha){
   return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv},key,ct));
 }
 
-const VERIF="FjaXsNvW+gF8OzpCi2awi3GlmhuSw1kh1RmE8T7aphMhgdbMRDYvRLpZJOLhNgpyd2Tmelf8RHoSv0FzyYmXNXpblVTcxfb9sT4CJL5vlbim4ZjAwi96gHr3AkCxSLVapFPXuy5E0BXn7JS+OapeceFgHvJfOQWJzGsoiZs1ucfmxd1xLQYK0X/01I88i1ZktsmU6jsXp990pUg=";
+const VERIF="9LTtA9Ra3F2/eo22LfGRJnJKKdGPsMdJ5esGsNb6bSA10fnx20CqmziAghsrXArW/0B6K4kL6yEMPKacD4XMIctzvR4WNf61EZgYv/BbDi+7BAmD0p5QOq9Ct3L/WWOI7jom68VbEpnJQkT/XNMW8TOXtRqFLTzo1I1L28psCwz8ZLzeDc410wSWYeSc/xoziQSVTXD6xi3gGTw=";
 function mostraMenu(){document.getElementById("senha").classList.add("hide");document.getElementById("menu").classList.remove("hide");}
 function detalhes(t){try{const j=JSON.parse(t);(j.detalhes||[]).forEach((s,i)=>{const el=document.querySelector('.pcard[data-i="'+i+'"] .ps');if(el&&s)el.textContent+=" · "+s;});}catch(e){}}
 async function tenta(senha){const t=await decifra(VERIF,senha);try{sessionStorage.setItem("rasn_pw",senha);}catch(e){}detalhes(t);mostraMenu();}
